@@ -1,1 +1,0 @@
-Welcome to the azure-sdk-for-net wiki!
