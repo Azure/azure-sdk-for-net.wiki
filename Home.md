@@ -4,4 +4,4 @@ Welcome the the home of the source code for the Windows Azure SDK. In this Wiki,
 
 ### Windows Azure Management Libraries for .NET
 
-* [Management Libraries Package Overview] (https://github.com/WindowsAzure/azure-sdk-for-net/wiki/Management-Libraries-for-.NET-NuGet-Package-Overview)
+* [Management Libraries Package Overview](https://github.com/WindowsAzure/azure-sdk-for-net/wiki/Management-Libraries-for-.NET-NuGet-Package-Overview)
