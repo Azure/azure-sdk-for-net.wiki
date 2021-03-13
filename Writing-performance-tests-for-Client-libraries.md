@@ -2,7 +2,7 @@
 
 ## Location of the project
 1. Create the folder structure sdk/\<service\>/perf/\<service-name\>.Perf/.
-1. Create a new project called '\<service-name\>.Perf.csproj' in the above folder.
+1. Create a new SDK-style project named '\<service-name\>.Perf.csproj' in the above folder.
 
 ## Structure and contents of the project
 *  Contents of the project file should look like
@@ -90,12 +90,11 @@ internal sealed class PerfTestEnvironment : TestEnvironment
     }
 ```
 
-Sample performance test project
+### Structure of a sample performance test project
+The below code map shows Track 1 and Track 2 performance test projects created for the Azure Storage File Shares SDK. The Track 1 project references `Microsoft.Azure.Storage.File.dll` while the Track 2 project references `Azure.Storage.Files.Shares.dll`.
+Both projects reference `Azure.Test.Perf` and the individual test classes like `UploadFile` and `DownloadFile` inherit from `PerfTest<TOptions>`.
 
-![upload file perf test](https://githubartifacts.file.core.windows.net/pictures/UploadFilePerfTest.jpg)
-
-
-
+![Structure of a sample performance test project](https://github.com/Mohit-Chakraborty/GitHubArtifacts/blob/main/UploadFilePerfTestT1T2.jpg)
 
 ## Build a performance test project
 > dotnet build --configuration Release --framework \<supported-framework\> \<path/to/project/file\>
