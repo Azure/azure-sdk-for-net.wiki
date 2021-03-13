@@ -7,7 +7,7 @@
 ## Structure and contents of the project
 *  Contents of the project file should look like
 
-```
+```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -27,7 +27,7 @@ This will build an executable with the same name as the name of the project.
 
 * Add a README.md in the folder to help readers understand the target of the performance tests.
 * The entry-point for the project executable should be added to `Program.cs` with the following contents -
-```
+```csharp
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
@@ -39,7 +39,7 @@ await PerfProgram.Main(Assembly.GetEntryAssembly(), args);
 This just calls the performance test infrastructure code with the current assembly and any arguments passed to the program. The code in the tests is called as part of execution.
 * Create a folder called `Infrastructure` under the project folder.
 * This should contain a class that defines the environment of the test execution. Callers can use this singleton to obtain account names, account keys, connection strings and other such things to make a connection to the Azure service.
-```
+```csharp
 internal sealed class PerfTestEnvironment : TestEnvironment
 {
         /// <summary>
@@ -51,7 +51,7 @@ internal sealed class PerfTestEnvironment : TestEnvironment
 * Create a folder called `Scenarios` under the project folder.
 * This should contain classes that represent the test scenarios.
 * The structure of each test should look like -
-```
+```csharp
     public sealed class <test-name> : PerfTest<SizeOptions>
     {
         /// <summary>
