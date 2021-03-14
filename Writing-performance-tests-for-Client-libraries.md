@@ -1,8 +1,8 @@
 # Creating a performance testing project
 
 ## Location of the project
-1. Create the folder structure sdk/\<service\>/perf/\<service-name\>.Perf/.
-1. Create a new SDK-style project named '\<service-name\>.Perf.csproj' in the above folder.
+1. Create the folder structure `sdk/<service>/perf/<service-name>.Perf/`.
+1. Create a new SDK-style project named `<service-name>.Perf.csproj` in the above folder.
 
 ## Structure and contents of the project
 *  Contents of the project file should look like
@@ -20,10 +20,10 @@
   </ItemGroup>
 </Project>
 ```
-The project only needs references to the test framework project (`Azure.Core.TestFramework.csproj`), the performance infrastructure project (`Azure.Test.Perf.csproj`) and the client SDK project.
-NOTE: If the Client SDK source project does not live in the repo, add a `PackageReference` to the SDK's Nuget package, like 
+The project only needs references to the test framework project (`Azure.Core.TestFramework.csproj`), the performance infrastructure project (`Azure.Test.Perf.csproj`) and the client SDK project(s).
+NOTE: If the Client SDK source project does not live in the repo, add a `PackageReference` to the SDK's public Nuget package, like 
 `<PackageReference Include="<nuget-package-name>" />`.
-This will build an executable with the same name as the name of the project.
+This project will build an executable with the same name as the name of the project.
 
 * Add a README.md in the folder to help readers understand the target of the performance tests.
 * The entry-point for the project executable should be added to `Program.cs` with the following contents -
@@ -38,7 +38,7 @@ await PerfProgram.Main(Assembly.GetEntryAssembly(), args);
 ```
 This just calls the performance test infrastructure code with the current assembly and any arguments passed to the program. The code in the tests is called as part of execution.
 * Create a folder called `Infrastructure` under the project folder.
-* This should contain a class that defines the environment of the test execution. Callers can use this singleton to obtain account names, account keys, connection strings and other such things to make a connection to the Azure service.
+* This should contain classes that define the environment of the test execution. Callers can use the singleton `PerfTestEnvironment` to obtain account names, account keys, connection strings and other values needed to make a connection to the Azure service.
 ```csharp
 internal sealed class PerfTestEnvironment : TestEnvironment
 {
@@ -49,7 +49,7 @@ internal sealed class PerfTestEnvironment : TestEnvironment
 }
 ```
 * Create a folder called `Scenarios` under the project folder.
-* This should contain classes that represent the test scenarios.
+* This should contain classes that represent the individual stand-alone test scenarios.
 * The structure of each test should look like -
 ```csharp
     public sealed class <test-name> : PerfTest<SizeOptions>
@@ -66,15 +66,27 @@ internal sealed class PerfTestEnvironment : TestEnvironment
         {
         }
 
+        public override async Task GlobalSetupAsync()
+        {
+            await base.SetupAsync();
+            // Individual test-level setup code that runs once at the beginning of test execution.
+        }
+
         public override async Task SetupAsync()
         {
             await base.SetupAsync();
-            // Individual test-level setup code.
+            // Individual test-level setup code that runs for each instance of the test.
         }
 
         public override async Task CleanupAsync()
         {
-            // Individual test-level cleanup code.
+            // Individual test-level cleanup code that runs for each instance of the test.
+            await base.CleanupAsync();
+        }
+
+        public override async Task GlobalCleanupAsync()
+        {
+            // Global cleanup code that runs once at the end of test execution.
             await base.CleanupAsync();
         }
 
