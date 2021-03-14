@@ -50,7 +50,7 @@ internal sealed class PerfTestEnvironment : TestEnvironment
 ```
 * Create a folder called `Scenarios` under the project folder.
 * This should contain classes that represent the individual stand-alone test scenarios.
-* The structure of each test should look like -
+* The structure of each test should look like (tests may not need to override all the base class methods) -
 ```csharp
     public sealed class <test-name> : PerfTest<SizeOptions>
     {
@@ -101,6 +101,10 @@ internal sealed class PerfTestEnvironment : TestEnvironment
         }
     }
 ```
+* Arguments are passed to tests using one of more of the properties defined in `PerfOptions` or a class derived from it. Check if there is an existing options class that can serve the purpose of the new test before creating a new one for your test. Some predefined options classes are -
+    * [`PerfOptions`](https://github.com/Azure/azure-sdk-for-net/blob/master/common/Perf/Azure.Test.Perf/PerfOptions.cs)
+    * [`CountOptions`](https://github.com/Azure/azure-sdk-for-net/blob/master/common/Perf/Azure.Test.Perf/CountOptions.cs)
+    * [`SizeOptions`](https://github.com/Azure/azure-sdk-for-net/blob/master/common/Perf/Azure.Test.Perf/SizeOptions.cs)
 
 ### Structure of a sample performance test project
 The below code map shows Track 1 and Track 2 performance test projects created for the Azure Storage File Shares SDK. The Track 1 project references `Microsoft.Azure.Storage.File.dll` while the Track 2 project references `Azure.Storage.Files.Shares.dll`.
