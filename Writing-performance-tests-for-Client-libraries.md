@@ -58,7 +58,7 @@ internal sealed class PerfTestEnvironment : TestEnvironment
         /// Initializes a new instance of the <see cref="<test-name>"/> class.
         /// </summary>
         /// <param name="options">The set of options to consider for configuring the scenario.</param>
-        public \<test-name\>(SizeOptions options) : base(options)
+        public \<test-name\>(PerfOptions options) : base(options)
         {
         }
 
