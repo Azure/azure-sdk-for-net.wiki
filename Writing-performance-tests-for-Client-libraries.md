@@ -69,7 +69,7 @@ internal sealed class PerfTestEnvironment : TestEnvironment
         public override async Task GlobalSetupAsync()
         {
             await base.SetupAsync();
-            // Individual test-level setup code that runs once at the beginning of test execution.
+            // Global setup code that runs once at the beginning of test execution.
         }
 
         public override async Task SetupAsync()
