@@ -114,12 +114,12 @@ Both projects reference `Azure.Test.Perf` and the individual test classes like `
 
 ## Build a performance test project
 ```bash
-dotnet build --configuration Release --framework \<supported-framework\> \<path/to/project/file\>
+dotnet build -c Release -f <supported-framework> <path/to/project/file>
 ```
 
 ## Run the executable output of a project
 ```bash
-dotnet run --configuration Release --framework \<supported-framework\> --no-build -p \<path/to/project/file\> -- [parameters needed for the test]
+dotnet run -c Release -f <supported-framework> --no-build -p <path/to/project/file> -- [parameters needed for the test]
 ```
 
 \<supported-framework\> can be one of `netcoreapp2.1`, `netcoreapp3.1`, `net461` or `net5.0`. Note the `--` before any custom parameters to pass. This prevents `dotnet` from trying to handle any ambiguous command line switches.
