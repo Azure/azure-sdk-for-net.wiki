@@ -68,7 +68,7 @@ internal sealed class PerfTestEnvironment : TestEnvironment
 
         public override async Task GlobalSetupAsync()
         {
-            await base.SetupAsync();
+            await base.GlobalSetupAsync();
             // Global setup code that runs once at the beginning of test execution.
         }
 
@@ -87,7 +87,7 @@ internal sealed class PerfTestEnvironment : TestEnvironment
         public override async Task GlobalCleanupAsync()
         {
             // Global cleanup code that runs once at the end of test execution.
-            await base.CleanupAsync();
+            await base.GlobalCleanupAsync();
         }
 
         public override void Run(CancellationToken cancellationToken)
